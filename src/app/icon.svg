@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="10" fill="#173D32"/>
+  <path d="M14 56V30c0-10 8-17 18-22 10 5 18 12 18 22v26" fill="none" stroke="#B39459" stroke-width="2.4"/>
+  <path d="M19 56V31c0-7 6-12 13-16 7 4 13 9 13 16v25" fill="none" stroke="#B39459" stroke-width="1" opacity=".6"/>
+  <text x="32" y="47" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="600" fill="#F7F1E6" letter-spacing=".5">HCA</text>
+</svg>

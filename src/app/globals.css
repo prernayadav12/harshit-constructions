@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+/* ─── Design tokens ─────────────────────────────────────────────────────── */
+@theme {
+  --color-forest: #173d32;
+  --color-forest-deep: #102d24;
+  --color-forest-ink: #0b211a;
+  --color-heritage: #493327;
+  --color-heritage-deep: #36251c;
+  --color-gold: #b39459;
+  --color-gold-soft: #cdb27e;
+  --color-gold-deep: #7a5f30; /* gold for small text on light backgrounds (AA) */
+  --color-ivory: #f7f1e6;
+  --color-sand: #d7c3a1;
+  --color-sand-soft: #ebdfca;
+  --color-terracotta: #a96f55;
+  --color-terracotta-deep: #8a5641;
+  --color-charcoal: #24231f;
+  --color-cream: #fffdf8;
+  --color-ink-soft: #5b5348;
+
+  --font-serif: var(--ff-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--ff-manrope), "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-deva: var(--ff-deva), "Noto Serif Devanagari", serif;
+  --font-urdu: var(--ff-urdu), "Noto Nastaliq Urdu", serif;
+
+  --ease-royal: cubic-bezier(0.22, 1, 0.36, 1);
+  --breakpoint-xs: 26rem;
+
+  --animate-jaali-drift: jaali-drift 60s linear infinite;
+  --animate-pulse-ring: pulse-ring 2.4s var(--ease-royal) infinite;
+  --animate-scroll-cue: scroll-cue 2.2s var(--ease-royal) infinite;
+
+  @keyframes jaali-drift {
+    to {
+      background-position: 240px 240px;
+    }
+  }
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(0.6);
+      opacity: 0.9;
+    }
+    100% {
+      transform: scale(2.4);
+      opacity: 0;
+    }
+  }
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      transform: translateY(24px) scale(0.98);
+    }
+  }
+  @keyframes marker-pulse {
+    0% {
+      r: 4;
+      opacity: 0.8;
+    }
+    100% {
+      r: 22;
+      opacity: 0;
+    }
+  }
+  @keyframes scroll-cue {
+    0% {
+      transform: translateY(-100%);
+    }
+    60%,
+    100% {
+      transform: translateY(220%);
+    }
+  }
+}
+
+/* ─── Base ──────────────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-ivory);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    font-feature-settings: "kern", "liga";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-cream);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  button,
+  [role="button"],
+  summary {
+    cursor: pointer;
+  }
+  dialog::backdrop {
+    background: rgb(11 33 26 / 0.72);
+    backdrop-filter: blur(3px);
+  }
+  input[type="number"]::-webkit-inner-spin-button {
+    opacity: 0.4;
+  }
+}
+
+/* ─── Utilities ─────────────────────────────────────────────────────────── */
+
+/* Small uppercase label above headings */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+/* Rounded (semicircular) arch top */
+@utility arch-round {
+  border-radius: 999px 999px 0 0;
+}
+
+/* Pointed Mughal arch mask — scales with the element */
+@utility arch-pointed {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 140' preserveAspectRatio='none'%3E%3Cpath d='M0 140V52C0 26 26 9 50 0c24 9 50 26 50 52v88Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 140' preserveAspectRatio='none'%3E%3Cpath d='M0 140V52C0 26 26 9 50 0c24 9 50 26 50 52v88Z'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/* Jaali (lattice) background — gold lines for dark sections */
+@utility bg-jaali {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60' fill='none' stroke='%23B39459' stroke-width='0.7'%3E%3Cpath d='M30 9 51 30 30 51 9 30Z'/%3E%3Cpath d='M15 15h30v30H15Z'/%3E%3Cpath d='M0 0l15 15M60 0 45 15M0 60l15-15M60 60 45 45M30 0v9M30 51v9M0 30h9M51 30h9'/%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/svg%3E");
+  background-size: 60px 60px;
+}
+
+/* Jaali — heritage-brown lines for light sections */
+@utility bg-jaali-dark {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60' fill='none' stroke='%23493327' stroke-width='0.6'%3E%3Cpath d='M30 9 51 30 30 51 9 30Z'/%3E%3Cpath d='M15 15h30v30H15Z'/%3E%3Cpath d='M0 0l15 15M60 0 45 15M0 60l15-15M60 60 45 45M30 0v9M30 51v9M0 30h9M51 30h9'/%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/svg%3E");
+  background-size: 60px 60px;
+}
+
+/* Animated underline for text links */
+@utility link-underline {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.45s var(--ease-royal);
+  }
+  &:hover::after,
+  &:focus-visible::after,
+  &[aria-current="page"]::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+/* Highlights a configuration placeholder that still needs a real value */
+@utility placeholder-value {
+  text-decoration: underline dotted var(--color-gold);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+  cursor: help;
+}
+
+/* Thin decorative double border used on premium panels */
+@utility frame-gold {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border: 1px solid color-mix(in srgb, var(--color-gold) 45%, transparent);
+    pointer-events: none;
+  }
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ─── Intro loader (rendered on first visit per session) ────────────────── */
+html[data-intro-seen] .hc-loader {
+  display: none;
+}
+
+/* ─── Reduced motion ────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
