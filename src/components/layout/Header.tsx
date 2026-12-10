@@ -91,7 +91,8 @@ export function Header() {
           </Link>
 
           <nav aria-label="Main" className="hidden xl:block">
-            <ul className="flex items-center gap-7 2xl:gap-9">
+            {/* Tighter spacing below 2xl keeps all seven links on one line from 1280px up. */}
+            <ul className="flex items-center gap-4 min-[1400px]:gap-6 2xl:gap-9">
               {mainNav.map((item) =>
                 item.children ? (
                   <li
@@ -108,7 +109,7 @@ export function Header() {
                       <Link
                         href={item.href}
                         aria-current={isActive(pathname, item.href) ? "page" : undefined}
-                        className={cn("link-underline py-2 text-[0.72rem] font-semibold uppercase tracking-[0.2em] transition-colors", light ? "text-cream/90 hover:text-cream" : "text-charcoal/80 hover:text-forest")}
+                        className={cn("link-underline whitespace-nowrap py-2 text-[0.72rem] font-semibold uppercase tracking-[0.14em] transition-colors 2xl:tracking-[0.2em]", light ? "text-cream/90 hover:text-cream" : "text-charcoal/80 hover:text-forest")}
                       >
                         {item.label}
                       </Link>
@@ -167,7 +168,7 @@ export function Header() {
                     <Link
                       href={item.href}
                       aria-current={isActive(pathname, item.href) ? "page" : undefined}
-                      className={cn("link-underline py-2 text-[0.72rem] font-semibold uppercase tracking-[0.2em] transition-colors", light ? "text-cream/90 hover:text-cream" : "text-charcoal/80 hover:text-forest")}
+                      className={cn("link-underline whitespace-nowrap py-2 text-[0.72rem] font-semibold uppercase tracking-[0.14em] transition-colors 2xl:tracking-[0.2em]", light ? "text-cream/90 hover:text-cream" : "text-charcoal/80 hover:text-forest")}
                     >
                       {item.label}
                     </Link>
@@ -178,7 +179,7 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <ButtonLink href="/properties" variant={light ? "outline-light" : "forest"} className="hidden min-h-11 px-5 sm:inline-flex">
+            <ButtonLink href="/properties" variant={light ? "outline-light" : "forest"} className="hidden min-h-11 whitespace-nowrap px-5 sm:inline-flex">
               Explore Properties
             </ButtonLink>
             <button
