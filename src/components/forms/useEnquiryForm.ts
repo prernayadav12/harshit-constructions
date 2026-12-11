@@ -86,6 +86,12 @@ export function useEnquiryForm(schema: z.ZodType, initial: Values) {
       return;
     }
 
+    if (!siteConfig.forms.endpoint) {
+      setServerMessage(siteConfig.forms.notConnected);
+      setStatus("error");
+      return;
+    }
+
     setStatus("submitting");
     setServerMessage(null);
     try {

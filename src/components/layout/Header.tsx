@@ -285,12 +285,12 @@ function MobileMenu({ open, pathname, onClose }: { open: boolean; pathname: stri
               Explore Properties
             </ButtonLink>
             <div className="grid grid-cols-2 gap-3">
-              <a href={wa ?? ENQUIRY_FALLBACK_HREF} target={wa ? "_blank" : undefined} rel="noopener noreferrer" onClick={onClose} className="flex min-h-12 items-center justify-center gap-2 border border-cream/25 text-xs font-semibold uppercase tracking-[0.16em]">
+              <Link href={wa ?? ENQUIRY_FALLBACK_HREF} target={wa ? "_blank" : undefined} rel="noopener noreferrer" onClick={onClose} className="flex min-h-12 items-center justify-center gap-2 border border-cream/25 text-xs font-semibold uppercase tracking-[0.16em]">
                 <WhatsAppIcon className="size-4 text-gold-soft" /> WhatsApp
-              </a>
-              <a href={tel ?? ENQUIRY_FALLBACK_HREF} onClick={onClose} className="flex min-h-12 items-center justify-center gap-2 border border-cream/25 text-xs font-semibold uppercase tracking-[0.16em]">
+              </Link>
+              <Link href={tel ?? ENQUIRY_FALLBACK_HREF} onClick={onClose} className="flex min-h-12 items-center justify-center gap-2 border border-cream/25 text-xs font-semibold uppercase tracking-[0.16em]">
                 <Phone className="size-4 text-gold-soft" strokeWidth={1.6} /> Call
-              </a>
+              </Link>
             </div>
             <p className="font-deva text-center text-sm text-gold-soft/80 sm:col-span-2">{siteConfig.taglineHindi}</p>
           </motion.div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { AlertTriangle, Check, Loader2, Mail, Phone } from "lucide-react";
+import { AlertTriangle, Check, Info, Loader2, Mail, Phone } from "lucide-react";
 import type { ReactNode, RefObject, FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import { ConfigText, WhatsAppIcon } from "@/components/ui/Misc";
@@ -94,6 +94,12 @@ export function FormShell({
             aria-busy={status === "submitting"}
           >
             <Honeypot value={honeypot} onChange={setHoneypot} />
+            {!siteConfig.forms.endpoint && (
+              <p className={cn("mb-7 flex items-start gap-2 border border-gold/50 p-4 text-sm leading-relaxed", dark ? "text-cream/85" : "bg-ivory text-charcoal")}>
+                <Info className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden />
+                {siteConfig.forms.notConnected}
+              </p>
+            )}
             {children}
 
             <AnimatePresence>

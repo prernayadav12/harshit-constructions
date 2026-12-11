@@ -3,7 +3,7 @@
 Real estate and construction website for **Harshit Constructions (HCA)**, Lucknow.
 *Grounded in Trust. Built on Legacy.* · *विश्वास की विरासत, आपके सपनों का आशियाना।*
 
-Built with Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4, Motion and Lucide icons.
+Built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Motion and Lucide icons.
 
 > **Status: demonstration content.** Listings, photographs and testimonials are clearly labelled placeholders, and
 > contact details are unset. See [PLACEHOLDERS.md](PLACEHOLDERS.md) for everything to replace before launch.
@@ -82,7 +82,7 @@ revalidated from a CMS webhook. Components do not need to change.
 
 All forms (contact, property enquiry, sell your land, build your home) are validated in the browser and again on the
 server with the same schema ([`src/lib/enquiry-schema.ts`](src/lib/enquiry-schema.ts)), then POST to
-[`/api/enquiry`](src/app/api/enquiry/route.ts). The route delivers each enquiry to:
+[`/api/enquiry`](src/app/api/enquiry/route.server.ts). The route delivers each enquiry to:
 
 | Variable | Effect |
 |---|---|
@@ -96,6 +96,14 @@ temporary — set `ENQUIRY_WEBHOOK_URL` there**, and set `ENQUIRY_STORE=off`.
 If no destination accepts an enquiry, the visitor sees an honest message with the direct contact details instead of
 a false "thank you". The route also has a hidden honeypot field against bots and a simple per-IP rate limit
 (8 enquiries / 10 minutes per server instance).
+
+## GitHub Pages
+
+Every push to `main` is built and published by [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml).
+GitHub Pages serves static files only, so that build leaves out `/api/enquiry`. The forms say they are not connected
+until you give them somewhere to send to: add a repository variable named `ENQUIRY_ENDPOINT` (Settings → Secrets and
+variables → Actions → Variables) holding the URL of a form service that accepts JSON from the browser, such as
+Formspree, then re-run the workflow.
 
 ## Accessibility and motion
 

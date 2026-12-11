@@ -85,10 +85,12 @@ export const siteConfig = {
   forms: {
     /**
      * Where enquiry forms POST to. The default is this site's own API route
-     * (src/app/api/enquiry/route.ts), which forwards to ENQUIRY_WEBHOOK_URL
-     * and/or stores enquiries on disk — see README.md.
+     * (src/app/api/enquiry/route.server.ts), which forwards to ENQUIRY_WEBHOOK_URL
+     * and/or stores enquiries on disk. GitHub Pages has no server, so there it is
+     * empty unless NEXT_PUBLIC_ENQUIRY_ENDPOINT is set — see README.md.
      */
-    endpoint: "/api/enquiry",
+    endpoint: process.env.NEXT_PUBLIC_ENQUIRY_ENDPOINT ?? "/api/enquiry",
+    notConnected: "Online enquiries are not connected yet, so this form cannot be sent.",
     privacyNote: "Your details are used only to respond to your enquiry. We never share them.",
   },
 

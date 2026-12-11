@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { Check, FileText, Info, MapPin, Phone } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
@@ -35,64 +34,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-/**
- * The route param is read inside <Suspense> so every property link shares the
- * same prefetched shell (instant navigation); the listing itself streams in.
- * Known listings are still fully prerendered at build time.
- */
-export default function PropertyPage({ params }: Props) {
-  return (
-    <Suspense fallback={<PropertyDetailSkeleton />}>
-      <PropertyDetail params={params} />
-    </Suspense>
-  );
-}
+/** Only the listings in src/data/properties.ts exist; any other id is a 404. */
+export const dynamicParams = false;
 
-function PropertyDetailSkeleton() {
-  return (
-    <div aria-busy="true" aria-label="Loading property">
-      <section className="relative isolate overflow-hidden bg-forest-ink pb-16 pt-36 sm:pt-44">
-        <div aria-hidden className="bg-jaali absolute inset-0 -z-10 opacity-[0.06]" />
-        <Container>
-          <nav aria-label="Breadcrumb" className="mb-8 text-xs uppercase tracking-[0.18em] text-cream/60">
-            <Link href="/" className="hover:text-gold-soft">Home</Link>
-            <span className="mx-2 text-gold/70">›</span>
-            <Link href="/properties" className="hover:text-gold-soft">Properties</Link>
-          </nav>
-          <div className="h-3 w-48 animate-pulse bg-gold-soft/30" />
-          <div className="mt-7 h-12 w-full max-w-3xl animate-pulse bg-cream/15 sm:h-16" />
-          <div className="mt-4 h-12 w-2/3 max-w-xl animate-pulse bg-cream/10 sm:h-16" />
-          <div className="mt-10 h-5 w-72 animate-pulse bg-cream/10" />
-        </Container>
-      </section>
-      <div className="bg-ivory pb-24 pt-12 sm:pt-16">
-        <Container>
-          <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
-            <div className="lg:col-span-8">
-              <div className="aspect-[16/10] animate-pulse bg-sand/60" />
-              <div className="mt-3 grid grid-cols-4 gap-3 sm:grid-cols-5">
-                {Array.from({ length: 4 }).map((_, i) => (
-                  <div key={i} className="aspect-[4/3] animate-pulse bg-sand/50" />
-                ))}
-              </div>
-              <div className="mt-12 h-9 w-64 animate-pulse bg-sand/70" />
-              <div className="mt-5 space-y-3">
-                <div className="h-4 animate-pulse bg-sand/50" />
-                <div className="h-4 animate-pulse bg-sand/50" />
-                <div className="h-4 w-4/5 animate-pulse bg-sand/50" />
-              </div>
-            </div>
-            <div className="lg:col-span-4">
-              <div className="h-[28rem] animate-pulse border border-gold/30 bg-cream" />
-            </div>
-          </div>
-        </Container>
-      </div>
-    </div>
-  );
-}
-
-async function PropertyDetail({ params }: Props) {
+export default async function PropertyPage({ params }: Props) {
   const { id } = await params;
   const p = getPropertyById(id);
   if (!p) notFound();
@@ -265,7 +210,7 @@ async function PropertyDetail({ params }: Props) {
                   <div className="mt-8 border-t border-sand pt-8" id="property-enquiry">
                     {sold ? (
                       <p className="text-sm leading-relaxed text-ink-soft">
-                        This property has been sold. <a href={ENQUIRY_FALLBACK_HREF} className="font-semibold text-forest underline underline-offset-4">Tell us what you are looking for</a> and we will suggest similar options.
+                        This property has been sold. <Link href={ENQUIRY_FALLBACK_HREF} className="font-semibold text-forest underline underline-offset-4">Tell us what you are looking for</Link> and we will suggest similar options.
                       </p>
                     ) : (
                       <>
